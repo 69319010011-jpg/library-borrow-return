@@ -19,7 +19,7 @@ async function viewReports() {
       ${statCard('กำลังถูกยืม', money(s.active_loans), `ยืมวันนี้ ${s.borrowed_today} • คืนวันนี้ ${s.returned_today}`, 'info')}
       ${statCard('เกินกำหนดคืน', money(s.overdue_loans), `ค่าปรับกำลังเกิดขึ้น ${money(s.accruing_fines_amount)} บาท`, s.overdue_loans ? 'danger' : 'success')}
       ${statCard('สมาชิก', money(s.total_members), `ใช้งาน ${money(s.active_members)} คน`)}
-      ${statCard('ค่าปรับค้างชำระ', `${money(s.unpaid_fines_amount)} บาท`, `ค้าง ${money(s.unpaid_fines_count)} รายการ • เก็บได้แล้ว ${money(s.paid_fines_total)} บาท`, s.unpaid_fines_amount > 0 ? 'warning' : '')}
+      ${statCard('ค่าปรับค้างชำระ', `${money(s.unpaid_fines_amount)} บาท`, `ค้าง ${s.unpaid_fines_count} รายการ • เก็บได้แล้ว ${money(s.paid_fines_total)} บาท`, s.unpaid_fines_amount > 0 ? 'warning' : '')}
       ${statCard('ยอดค้างรวมทุกประเภท', `${money(totalOutstanding)} บาท`, `สมาชิกที่ค้าง ${d.outstanding_members.length} คน`, totalOutstanding > 0 ? 'warning' : '')}
     </div>
 
